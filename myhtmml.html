@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创新科技 - 企业官网</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
+        /* 主色调标注：科技蓝（#165DFF），标准字体：微软雅黑 */
+
+        /* 导航栏样式 */
+        .navbar { width: 100%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: bold; color: #165DFF; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-size: 16px; transition: color 0.3s; }
+        .nav-links a:hover { color: #165DFF; }
+
+        /* Hero区样式 */
+        .hero { padding: 60px 5%; background: #f8f9fa; display: flex; align-items: center; gap: 50px; }
+        .hero-text { flex: 1; }
+        .hero-title { font-size: 36px; color: #333; margin-bottom: 20px; }
+        .hero-slogan { color: #165DFF; font-weight: 600; margin-bottom: 15px; }
+        .hero-desc { color: #666; line-height: 1.8; margin-bottom: 25px; }
+        .hero-img { flex: 1; height: 300px; background: #e9f0ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #165DFF; font-size: 18px; }
+
+        /* 关于我们区样式 */
+        .about { padding: 60px 5%; display: flex; gap: 50px; align-items: center; }
+        .about-img { flex: 1; height: 300px; background: #f0f5ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #165DFF; font-size: 18px; }
+        .about-text { flex: 1; }
+        .section-title { font-size: 28px; color: #333; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 3px; background: #165DFF; }
+        .about-desc { color: #666; line-height: 1.8; margin-bottom: 15px; }
+
+        /* 产品中心区样式 */
+        .products { padding: 60px 5%; background: #f8f9fa; }
+        .products-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px; }
+        .product-card { background: #fff; border-radius: 8px; padding: 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .product-img { width: 100%; height: 180px; background: #e9f0ff; border-radius: 4px; margin-bottom: 20px; }
+        .product-name { font-size: 18px; color: #333; margin-bottom: 10px; }
+        .product-desc { color: #666; line-height: 1.6; }
+
+        /* 新闻动态区样式 */
+        .news { padding: 60px 5%; }
+        .news-list { margin-top: 30px; display: flex; flex-direction: column; gap: 20px; }
+        .news-item { padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); display: flex; gap: 20px; }
+        .news-date { width: 80px; height: 80px; background: #165DFF; color: #fff; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; }
+        .news-month { font-size: 14px; }
+        .news-day { font-size: 24px; }
+        .news-content { flex: 1; }
+        .news-title { font-size: 18px; color: #333; margin-bottom: 10px; }
+        .news-brief { color: #666; line-height: 1.6; }
+
+        /* 联系我们区样式 */
+        .contact { padding: 60px 5%; background: #f8f9fa; display: flex; gap: 50px; }
+        .contact-form { flex: 1; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; color: #333; margin-bottom: 8px; font-weight: 500; }
+        .form-input, .form-textarea { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; color: #333; }
+        .form-textarea { height: 150px; resize: none; }
+        .form-btn { background: #165DFF; color: #fff; border: none; padding: 12px 30px; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.3s; }
+        .form-btn:hover { background: #0f4bdb; }
+        .contact-info { flex: 1; }
+        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .info-icon { width: 40px; height: 40px; background: #e9f0ff; color: #165DFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .info-text { color: #666; }
+        .info-title { color: #333; font-weight: 500; margin-bottom: 5px; }
+        .map { width: 100%; height: 200px; background: #e9f0ff; border-radius: 8px; margin-top: 10px; display: flex; align-items: center; justify-content: center; color: #165DFF; }
+
+        /* 页脚样式 */
+        .footer { background: #333; color: #fff; padding: 40px 5% 20px; }
+        .footer-top { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .footer-logo { font-size: 24px; font-weight: bold; color: #fff; margin-bottom: 15px; }
+        .footer-desc { color: #ccc; line-height: 1.6; max-width: 300px; }
+        .footer-links { display: flex; gap: 40px; }
+        .link-group h4 { font-size: 16px; margin-bottom: 15px; position: relative; padding-bottom: 8px; }
+        .link-group h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 40px; height: 2px; background: #165DFF; }
+        .link-group a { display: block; color: #ccc; text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+        .link-group a:hover { color: #165DFF; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #ccc; font-size: 14px; }
+
+        /* 文档要求样式：最后一段文字-提夫尼蓝、宋体加粗；倒数第二段-劳力士绿、仿宋体 */
+        .rolex-green { color: #006400; font-family: "FangSong", serif; }
+        .tiffany-blue { color: #0ABAB5; font-family: "SimSun", serif; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">创新科技</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#about">关于我们</a>
+            <a href="#products">产品中心</a>
+            <a href="#news">新闻动态</a>
+            <a href="#contact">联系我们</a>
+        </div>
+    </nav>
+
+    <!-- Hero区 -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <div class="hero-slogan">创新驱动 品质引领</div>
+            <h1 class="hero-title">专注高端科技产品研发与服务</h1>
+            <p class="hero-desc">我们致力于为企业提供智能化解决方案，以技术创新赋能产业升级，助力客户实现数字化转型目标。</p>
+        </div>
+        <div class="hero-img">核心产品示意图</div>
+    </section>
+
+    <!-- 关于我们区 -->
+    <section class="about" id="about">
+        <div class="about-img">企业团队/办公环境</div>
+        <div class="about-text">
+            <h2 class="section-title">关于我们</h2>
+            <p class="about-desc">创新科技成立于2010年，是一家专注于人工智能、物联网及大数据技术研发的高新技术企业。公司拥有一支由博士、硕士组成的核心研发团队，累计获得自主知识产权50余项。</p>
+            <p class="about-desc">十余年来，我们始终坚持“技术为本、客户至上”的理念，服务过300+政企客户，涵盖金融、制造、医疗等多个领域，赢得了市场的广泛认可。</p>
+            <p class="rolex-green">公司秉持开放合作的态度，与多所高校及科研机构建立长期合作关系，持续推动技术创新与产业融合。</p>
+            <p class="tiffany-blue">未来，我们将继续深耕科技领域，以更优质的产品和服务为行业发展贡献力量。</p>
+        </div>
+    </section>
+
+    <!-- 产品中心区 -->
+    <section class="products" id="products">
+        <h2 class="section-title">产品中心</h2>
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-img"></div>
+                <h3 class="product-name">智能物联网终端</h3>
+                <p class="product-desc">集成多传感器的智能终端设备，支持数据实时采集与传输，广泛应用于工业监控、环境监测等场景。</p>
+            </div>
+            <div class="product-card">
+                <div class="product-img"></div>
+                <h3 class="product-name">大数据分析平台</h3>
+                <p class="product-desc">提供数据清洗、建模、可视化等功能，帮助企业从海量数据中挖掘价值，辅助决策制定。</p>
+            </div>
+            <div class="product-card">
+                <div class="product-img"></div>
+                <h3 class="product-name">AI智能客服系统</h3>
+                <p class="product-desc">基于自然语言处理技术，实现7×24小时智能应答，提升客户服务效率与满意度。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻动态区 -->
+    <section class="news" id="news">
+        <h2 class="section-title">新闻动态</h2>
+        <div class="news-list">
+            <div class="news-item">
+                <div class="news-date">
+                    <div class="news-month">09月</div>
+                    <div class="news-day">20日</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">创新科技入选2024年度高新技术企业百强榜单</h3>
+                    <p class="news-brief">凭借在AI领域的技术突破与市场表现，公司成功入选该榜单，彰显行业领先地位。</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">
+                    <div class="news-month">09月</div>
+                    <div class="news-day">15日</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">公司新一代物联网产品正式发布，性能提升40%</h3>
+                    <p class="news-brief">新产品在功耗控制、数据传输速度等方面实现重大突破，可满足更复杂场景需求。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们区 -->
+    <section class="contact" id="contact">
+        <div class="contact-form">
+            <h2 class="section-title">联系我们</h2>
+            <form>
+                <div class="form-group">
+                    <label class="form-label" for="name">姓名</label>
+                    <input class="form-input" type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="phone">电话</label>
+                    <input class="form-input" type="tel" id="phone" placeholder="请输入您的电话">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">邮箱</label>
+                    <input class="form-input" type="email" id="email" placeholder="请输入您的邮箱">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="message">留言</label>
+                    <textarea class="form-textarea" id="message" placeholder="请输入您的留言内容"></textarea>
+                </div>
+                <button class="form-btn" type="submit">提交留言</button>
+            </form>
+        </div>
+        <div class="contact-info">
+            <h2 class="section-title">联系方式</h2>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div class="info-text">
+                    <div class="info-title">联系电话</div>
+                    <div>400-123-4567</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📧</div>
+                <div class="info-text">
+                    <div class="info-title">电子邮箱</div>
+                    <div>contact@chuangxinkeji.com</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <div class="info-title">公司地址</div>
+                    <div>北京市海淀区中关村科技园区8号楼</div>
+                </div>
+            </div>
+            <div class="map">公司位置地图</div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-left">
+                <div class="footer-logo">创新科技</div>
+                <p class="footer-desc">以科技创新为核心，以优质服务为保障，助力企业数字化转型</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>快速链接</h4>
+                    <a href="#home">首页</a>
+                    <a href="#about">关于我们</a>
+                    <a href="#products">产品中心</a>
+                    <a href="#news">新闻动态</a>
+                </div>
+                <div class="link-group">
+                    <h4>相关资源</h4>
+                    <a href="#">技术文档</a>
+                    <a href="#">案例展示</a>
+                    <a href="#">帮助中心</a>
+                    <a href="#">友情链接</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 创新科技有限公司 版权所有 | 京ICP备12345678号
+        </div>
+    </footer>
+</body>
+</html>
